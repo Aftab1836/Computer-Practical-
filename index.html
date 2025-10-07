@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Practical Exam Assessment Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <h1>📱 Exam Assessment Tool</h1>
+            <p>Generate professional assessment documents</p>
+        </header>
+
+        <!-- Exam Details Card -->
+        <section class="assessment-card">
+            <div class="card-header" onclick="toggleCard('exam-details')">
+                <h2>📋 Exam Details</h2>
+                <span class="toggle-icon" id="exam-details-icon">▼</span>
+            </div>
+            <div class="card-body" id="exam-details-body">
+                <form id="examDetailsForm" class="mobile-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="Computer Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="class" class="form-label">Class</label>
+                            <input type="text" id="class" class="form-control" placeholder="12th A" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="examDate" class="form-label">Exam Date</label>
+                            <input type="date" id="examDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="duration" class="form-label">Duration (hours)</label>
+                            <input type="number" id="duration" class="form-control" placeholder="3" min="1" max="6" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherName" class="form-label">Teacher Name</label>
+                        <input type="text" id="teacherName" class="form-control" placeholder="Your name" required>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Questions Card -->
+        <section class="assessment-card">
+            <div class="card-header" onclick="toggleCard('questions')">
+                <h2>❓ Practical Questions</h2>
+                <span class="toggle-icon" id="questions-icon">▼</span>
+            </div>
+            <div class="card-body" id="questions-body">
+                <div class="form-group">
+                    <label for="question1" class="form-label">Question 1</label>
+                    <textarea id="question1" class="form-control question-textarea" 
+                              placeholder="Enter the first practical question here..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="question2" class="form-label">Question 2</label>
+                    <textarea id="question2" class="form-control question-textarea" 
+                              placeholder="Enter the second practical question here..." required></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Criteria Card -->
+        <section class="assessment-card">
+            <div class="card-header" onclick="toggleCard('criteria')">
+                <h2>📊 Assessment Criteria (50 Marks)</h2>
+                <span class="toggle-icon" id="criteria-icon">▼</span>
+            </div>
+            <div class="card-body" id="criteria-body">
+                <div class="criteria-mobile">
+                    <div class="criteria-item">
+                        <h4>Understanding (10 marks)</h4>
+                        <p>Problem understanding</p>
+                    </div>
+                    <div class="criteria-item">
+                        <h4>Planning (12 marks)</h4>
+                        <p>Logic & planning</p>
+                    </div>
+                    <div class="criteria-item">
+                        <h4>Coding (15 marks)</h4>
+                        <p>Code quality</p>
+                    </div>
+                    <div class="criteria-item">
+                        <h4>Results (8 marks)</h4>
+                        <p>Working output</p>
+                    </div>
+                    <div class="criteria-item">
+                        <h4>Documentation (3 marks)</h4>
+                        <p>Comments & docs</p>
+                    </div>
+                    <div class="criteria-item">
+                        <h4>Explanation (2 marks)</h4>
+                        <p>Can explain work</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Assessment Table Card -->
+        <section class="assessment-card main-assessment">
+            <div class="card-header">
+                <h2>👥 Student Assessment</h2>
+                <div class="table-actions">
+                    <button type="button" id="addStudentRowBtn" class="btn btn-circle btn--primary">+</button>
+                    <span class="student-count">Students: <span id="studentCount">30</span></span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-scroll">
+                    <table id="assessmentTable" class="mobile-table">
+                        <thead>
+                            <tr>
+                                <th class="student-name-col">Student Name</th>
+                                <th>Understand<br>(10)</th>
+                                <th>Plan<br>(12)</th>
+                                <th>Code<br>(15)</th>
+                                <th>Results<br>(8)</th>
+                                <th>Docs<br>(3)</th>
+                                <th>Explain<br>(2)</th>
+                                <th class="total-col">Total<br>(50)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assessmentTableBody">
+                            <!-- Student rows will be generated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-section">
+            <div class="action-grid">
+                <button type="button" id="generatePdfBtn" class="btn btn--primary btn-action">
+                    📄 Generate PDF
+                </button>
+                <button type="button" id="generateWordBtn" class="btn btn--secondary btn-action">
+                    📝 Generate Word
+                </button>
+            </div>
+            <div class="utility-actions">
+                <button type="button" id="validateBtn" class="btn btn--outline btn-utility">Validate</button>
+                <button type="button" id="clearBtn" class="btn btn--outline btn-utility">Clear All</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mobile-footer">
+            <p>Fill exam details, questions, and student marks. Then generate your assessment document.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Generating document...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
